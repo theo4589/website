@@ -1,0 +1,90 @@
+const pseudoJoueur = "Ashen";
+const posteJoueur = "Duelliste";
+let scoreSaison = 5210;
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Compétition e-sport</title>
+  <style>
+    .cachee {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Effectifs par équipe</h1>
+
+  <button type="button" id="bouton-silent-vipers" class="bouton-equipe" data-cible="details-silent-vipers">Silent Vipers</button>
+  <div id="details-silent-vipers" class="cachee">
+    <p>Serpent — Duelliste</p>
+    <p>Onyx — Controleur</p>
+    <p>Whisper — Sentinelle</p>
+    <p>Tempest — Initiateur</p>
+  </div>
+
+  <button type="button" id="bouton-blue-horizon" class="bouton-equipe" data-cible="details-blue-horizon">Blue Horizon</button>
+  <div id="details-blue-horizon" class="cachee">
+    <p>Frostbyte — Duelliste</p>
+    <p>Maple — Support</p>
+    <p>Quill — Initiateur</p>
+  </div>
+
+  <button type="button" id="bouton-atlas-rangers" class="bouton-equipe" data-cible="details-atlas-rangers">Atlas Rangers</button>
+  <div id="details-atlas-rangers" class="cachee">
+    <p>Solaris — Duelliste</p>
+    <p>Verde — Support</p>
+  </div>
+
+  <script src="exercice.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Compétition e-sport</title>
+</head>
+<body>
+  <h1>Effectif de l'équipe Silent Vipers</h1>
+  <label for="champ-recherche">Rechercher un joueur :</label>
+  <input type="text" id="champ-recherche">
+  <table>
+    <thead>
+      <tr>
+        <th>Pseudo</th>
+        <th>Poste</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody id="corps-tableau">
+    </tbody>
+  </table>
+  <script src="exercice.js"></script>
+</body>
+</html>
+
+// Effectif de l'équipe Silent Vipers
+const joueurs = [
+  { pseudo: "Serpent", poste: "Duelliste", scoreSaison: 6140 },
+  { pseudo: "Onyx", poste: "Controleur", scoreSaison: 4470 },
+  { pseudo: "Whisper", poste: "Sentinelle", scoreSaison: 3890 },
+  { pseudo: "Tempest", poste: "Initiateur", scoreSaison: 5030 },
+];
+
+const champRecherche = document.querySelector("#champ-recherche");
+const corpsTableau = document.querySelector("#corps-tableau");
+
+function afficherJoueurs(listeJoueurs) {
+  let lignesTableau = "";
+
+  for (const joueur of listeJoueurs) {
+    lignesTableau += "<tr><td>" + joueur.pseudo + "</td><td>" + joueur.poste + "</td><td>" + joueur.scoreSaison + "</td></tr>";
+  }
+
+  corpsTableau.innerHTML = lignesTableau;
+}
+
+afficherJoueurs(joueurs);
