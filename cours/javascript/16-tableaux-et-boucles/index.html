@@ -134,3 +134,9 @@
   <script src="script.js"></script>
 </body>
 </html>
+$lignesTableau = '';
+
+foreach ($joueurs as $joueur) {
+    $lignesTableau .= '<tr><td>' . htmlspecialchars($joueur['pseudo']) . '</td><td>' . htmlspecialchars($joueur['poste']) . '</td><td>' . $joueur['score_saison'] . '</td></tr>';
+}
+?>
