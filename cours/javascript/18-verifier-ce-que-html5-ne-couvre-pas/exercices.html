@@ -1,8 +1,3 @@
-const pseudoJoueur = "Ashen";
-const posteJoueur = "Duelliste";
-let scoreSaison = 5210;
-
-<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -66,25 +61,31 @@ let scoreSaison = 5210;
 </body>
 </html>
 
-// Effectif de l'équipe Silent Vipers
-const joueurs = [
-  { pseudo: "Serpent", poste: "Duelliste", scoreSaison: 6140 },
-  { pseudo: "Onyx", poste: "Controleur", scoreSaison: 4470 },
-  { pseudo: "Whisper", poste: "Sentinelle", scoreSaison: 3890 },
-  { pseudo: "Tempest", poste: "Initiateur", scoreSaison: 5030 },
-];
-
-const champRecherche = document.querySelector("#champ-recherche");
-const corpsTableau = document.querySelector("#corps-tableau");
-
-function afficherJoueurs(listeJoueurs) {
-  let lignesTableau = "";
-
-  for (const joueur of listeJoueurs) {
-    lignesTableau += "<tr><td>" + joueur.pseudo + "</td><td>" + joueur.poste + "</td><td>" + joueur.scoreSaison + "</td></tr>";
-  }
-
-  corpsTableau.innerHTML = lignesTableau;
-}
-
-afficherJoueurs(joueurs);
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Compétition e-sport</title>
+</head>
+<body>
+  <h1>Ajouter un joueur — Atlas Rangers</h1>
+  <form id="formulaire-joueur">
+    <p>
+      <label for="pseudo">Pseudo :</label>
+      <input type="text" id="pseudo" name="pseudo" required maxlength="20" pattern="[A-Za-zÀ-ÿ0-9]+">
+    </p>
+    <p id="compteur-pseudo"></p>
+    <p>
+      <label for="date-naissance">Date de naissance :</label>
+      <input type="date" id="date-naissance" name="date_naissance" required>
+    </p>
+    <p>
+      <label for="date-arrivee">Date d'arrivée dans l'équipe :</label>
+      <input type="date" id="date-arrivee" name="date_arrivee" required>
+    </p>
+    <button type="submit">Ajouter le joueur</button>
+    <p id="message-formulaire"></p>
+  </form>
+  <script src="exercice.js"></script>
+</body>
+</html>
